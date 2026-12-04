@@ -1,0 +1,10 @@
+{
+  "name": "routelab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Grid pathfinding visualizer: BFS, Dijkstra, A* and greedy best-first side by side.",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}

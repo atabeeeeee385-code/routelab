@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RouteLab - grid pathfinding visualizer</title>
+  <meta name="description" content="Watch BFS, Dijkstra, A* and greedy best-first search race across the same maze, with weighted terrain and live stats." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="name">RouteLab</span>
+      <span class="tag">grid pathfinding visualizer</span>
+    </div>
+    <nav class="topnav">
+      <span class="algo-list">BFS · Dijkstra · A* · Greedy</span>
+      <a href="https://github.com/atabeeeeee385-code/routelab" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="stage">
+      <canvas id="grid" aria-label="Pathfinding grid"></canvas>
+      <div class="legend">
+        <span><i class="sw start"></i>Start</span>
+        <span><i class="sw goal"></i>Goal</span>
+        <span><i class="sw wall"></i>Wall</span>
+        <span><i class="sw mud"></i>Mud · cost 5</span>
+        <span><i class="sw visited"></i>Explored</span>
+        <span><i class="sw path"></i>Path</span>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="group">
+        <label class="field">
+          <span>Algorithm</span>
+          <select id="algo">
+            <option value="bfs">BFS</option>
+            <option value="dijkstra">Dijkstra</option>
+            <option value="astar" selected>A*</option>
+            <option value="greedy">Greedy best-first</option>
+          </select>
+        </label>
+        <div class="row">
+          <button id="run" class="primary">Run</button>
+          <button id="compare">Compare all</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <label class="field">
+          <span>Paint</span>
+          <select id="paint">
+            <option value="wall">Wall</option>
+            <option value="mud">Mud (cost 5)</option>
+            <option value="erase">Erase</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Speed</span>
+          <input id="speed" type="range" min="1" max="30" value="18" />
+        </label>
+        <div class="row">
+          <button id="maze">New maze</button>
+          <button id="clear">Clear</button>
+        </div>
+      </div>
+
+      <div class="group grow">
+        <h2>Results <small id="status">drag start or goal to move them</small></h2>
+        <table id="stats">
+          <thead>
+            <tr><th>Algorithm</th><th>Explored</th><th>Steps</th><th>Cost</th><th>Time</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
